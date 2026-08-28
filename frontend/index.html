@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ZENTRIX AI Audio Intelligence - Professional Defence Noise Suppression and Speech Enhancement Dashboard for SIH Round 2">
+    <title>ZENTRIX | AI Defence Noise Suppression & Speech Enhancement</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Chart.js for Technical Metric Visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- =========================================================
+             SIDEBAR NAVIGATION
+        ========================================================= -->
+        <aside class="sidebar">
+            <div class="brand-container">
+                <div class="brand-logo">
+                    <i data-lucide="shield-check"></i>
+                </div>
+                <div class="brand-text">
+                    <div class="brand-title">ZENTRIX</div>
+                    <div class="brand-tagline">AI AUDIO DEFENCE</div>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <div class="nav-group-title">COMMAND & OPERATIONS</div>
+                <button class="nav-btn active" data-page="dashboard-page" id="nav-dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-btn" data-page="live-page" id="nav-live">
+                    <i data-lucide="radio"></i>
+                    <span>Live Enhancement</span>
+                    <span class="live-dot-pulse"></span>
+                </button>
+                <button class="nav-btn" data-page="analysis-page" id="nav-analysis">
+                    <i data-lucide="audio-waveform"></i>
+                    <span>Audio Analysis</span>
+                </button>
+                <button class="nav-btn" data-page="samples-page" id="nav-samples">
+                    <i data-lucide="library"></i>
+                    <span>Sample Library</span>
+                </button>
+
+                <div class="nav-group-title">ENGINEERING & METRICS</div>
+                <button class="nav-btn" data-page="metrics-page" id="nav-metrics">
+                    <i data-lucide="bar-chart-2"></i>
+                    <span>Metric Benchmarks</span>
+                </button>
+                <button class="nav-btn" data-page="model-page" id="nav-model">
+                    <i data-lucide="cpu"></i>
+                    <span>AI Model Arch</span>
+                </button>
+                <button class="nav-btn" data-page="system-page" id="nav-system">
+                    <i data-lucide="activity"></i>
+                    <span>System Monitor</span>
+                </button>
+                <button class="nav-btn" data-page="reports-page" id="nav-reports">
+                    <i data-lucide="file-text"></i>
+                    <span>Evaluation Reports</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="system-status-indicator">
+                    <span class="status-dot online"></span>
+                    <span class="status-text" id="sidebar-engine-status">AI ENGINE ONLINE</span>
+                </div>
+                <div class="system-chip-info">
+                    <span id="sidebar-model-tag">ZENTRIX CRN V3</span> • 16 kHz
+                </div>
+            </div>
+        </aside>
+
+        <!-- =========================================================
+             MAIN CONTENT AREA
+        ========================================================= -->
+        <main class="main-content">
+            <!-- TOP SYSTEM HEADER -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="header-title">ZENTRIX</h1>
+                    <span class="header-subtitle">AI Defence Noise Suppression & Speech Enhancement</span>
+                </div>
+                <div class="header-right">
+                    <div class="meta-chip status-chip">
+                        <span class="chip-dot pulse"></span>
+                        <span id="top-status-text">AI ENGINE ONLINE</span>
+                    </div>
+                    <div class="meta-chip">
+                        <i data-lucide="cpu"></i>
+                        <span id="top-device-text">CPU (AVX2)</span>
+                    </div>
+                    <div class="meta-chip">
+                        <i data-lucide="zap"></i>
+                        <span id="top-latency-text">Latency: 8.4 ms</span>
+                    </div>
+                    <div class="meta-chip">
+                        <i data-lucide="gauge"></i>
+                        <span id="top-rtf-text">RTF: 0.04 (Real-Time)</span>
+                    </div>
+                    <button class="quick-btn-export" id="btn-quick-export" title="Export Evaluation Report">
+                        <i data-lucide="download"></i>
+                        <span>Export Report</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="page-container">
+                <!-- =========================================================
+                     PAGE 1: DASHBOARD (COMMAND CENTER)
+                ========================================================= -->
+                <section class="page-section active" id="dashboard-page">
+                    <div class="page-header">
+                        <div>
+                            <h2 class="section-heading">Command Center Overview</h2>
+                            <p class="section-subheading">High-level telemetry, real-time noise suppression index, and rapid action console.</p>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" id="btn-dash-upload">
+                                <i data-lucide="upload-cloud"></i>
+                                <span>Analyze Audio File</span>
+                            </button>
+                            <button class="btn btn-accent" id="btn-dash-live">
+                                <i data-lucide="mic"></i>
+                                <span>Open Live Mic</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- HERO TELEMETRY METRIC CARDS -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card" id="kpi-snr">
+                            <div class="kpi-header">
+                                <span class="kpi-title">SNR IMPROVEMENT</span>
+                                <i data-lucide="trending-up" class="kpi-icon text-green"></i>
+                            </div>
+                            <div class="kpi-main">
+                                <span class="kpi-value text-green" id="kpi-snr-val">+11.6 dB</span>
+                                <span class="kpi-badge" id="kpi-snr-badge">Noise Suppressed</span>
+                            </div>
+                            <div class="kpi-footer">
+                                <span>Input: <strong id="kpi-snr-in">5.2 dB</strong></span>
+                                <span>→</span>
+                                <span>Output: <strong id="kpi-snr-out">16.8 dB</strong></span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card" id="kpi-stoi">
+                            <div class="kpi-header">
+                                <span class="kpi-title">STOI INTELLIGIBILITY</span>
+                                <i data-lucide="smile" class="kpi-icon text-cyan"></i>
+                            </div>
+                            <div class="kpi-main">
+                                <span class="kpi-value text-cyan" id="kpi-stoi-val">0.91</span>
+                                <span class="kpi-badge badge-cyan" id="kpi-stoi-badge">Excellent</span>
+                            </div>
+                            <div class="kpi-footer">
+                                <span>Intelligibility Ground-Truth (0.0 - 1.0)</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card" id="kpi-nr">
+                            <div class="kpi-header">
+                                <span class="kpi-title">NOISE REDUCTION</span>
+                                <i data-lucide="volume-x" class="kpi-icon text-purple"></i>
+                            </div>
+                            <div class="kpi-main">
+                                <span class="kpi-value text-purple" id="kpi-nr-val">78.4%</span>
+                                <span class="kpi-badge badge-purple">Floor Suppressed</span>
+                            </div>
+                            <div class="kpi-footer">
+                                <span>Speech Preservation: <strong id="kpi-sp-val">94.2%</strong></span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card" id="kpi-latency">
+                            <div class="kpi-header">
+                                <span class="kpi-title">PROCESSING LATENCY</span>
+                                <i data-lucide="clock" class="kpi-icon text-amber"></i>
+                            </div>
+                            <div class="kpi-main">
+                                <span class="kpi-value text-amber" id="kpi-latency-val">8.4 ms</span>
+                                <span class="kpi-badge badge-green" id="kpi-rt-badge">REAL-TIME CAPABLE</span>
+                            </div>
+                            <div class="kpi-footer">
+                                <span>Real-Time Factor: <strong id="kpi-rtf-val">0.042</strong> (RTF &lt; 1.0)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROMINENT LATEST RESULT BANNER -->
+                    <div class="result-hero-card" id="dash-result-banner">
+                        <div class="result-hero-left">
+                            <div class="result-tag">ZENTRIX SPEECH ENHANCEMENT AUDIT</div>
+                            <h3 class="result-title" id="dash-res-title">Military Vehicle Engine Noise Suppression</h3>
+                            <div class="result-stats-row">
+                                <div class="stat-pill">
+                                    <span class="pill-label">SNR Gain</span>
+                                    <span class="pill-val text-green" id="banner-snr-gain">↑ +11.6 dB</span>
+                                </div>
+                                <div class="stat-pill">
+                                    <span class="pill-label">Speech Clarity</span>
+                                    <span class="pill-val text-cyan" id="banner-stoi-val">↑ 0.91 STOI</span>
+                                </div>
+                                <div class="stat-pill">
+                                    <span class="pill-label">Noise Floor Reduction</span>
+                                    <span class="pill-val text-purple" id="banner-nr-val">78.4%</span>
+                                </div>
+                                <div class="stat-pill">
+                                    <span class="pill-label">Engineering Score</span>
+                                    <span class="pill-val text-yellow" id="banner-eng-score">87 / 100</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="result-hero-right">
+                            <button class="btn btn-outline" id="btn-dash-listen-noisy">
+                                <i data-lucide="play"></i> Play Noisy
+                            </button>
+                            <button class="btn btn-primary" id="btn-dash-listen-enh">
+                                <i data-lucide="play-circle"></i> Play Enhanced
+                            </button>
+                            <button class="btn btn-secondary" id="btn-dash-details">
+                                <i data-lucide="file-text"></i> Full Analysis
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TWO-COLUMN DASHBOARD PANELS -->
+                    <div class="grid-2col">
+                        <!-- DEFENCE NOISE INTELLIGENCE PANEL -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div class="panel-title-wrap">
+                                    <i data-lucide="radar" class="panel-icon text-cyan"></i>
+                                    <div>
+                                        <h3 class="panel-title">Defence Noise Intelligence</h3>
+                                        <div class="panel-subtitle">Acoustic signature classification & spectral profile</div>
+                                    </div>
+                                </div>
+                                <span class="badge badge-cyan" id="dash-noise-conf">94.2% Confidence</span>
+                            </div>
+                            <div class="panel-body">
+                                <div class="noise-type-card">
+                                    <div class="noise-type-icon">
+                                        <i data-lucide="truck" id="dash-noise-icon"></i>
+                                    </div>
+                                    <div class="noise-type-meta">
+                                        <div class="noise-category" id="dash-noise-cat">MILITARY VEHICLE / DIESEL ENGINE</div>
+                                        <div class="noise-desc" id="dash-noise-type">Harmonic Stationary Defence Acoustic Signature</div>
+                                    </div>
+                                </div>
+
+                                <div class="telemetry-table-wrap">
+                                    <table class="telemetry-table">
+                                        <tbody>
+                                            <tr>
+                                                <td>Spectral Centroid</td>
+                                                <td><strong id="dash-spec-centroid">1,842 Hz</strong></td>
+                                                <td>Spectral Flatness</td>
+                                                <td><strong id="dash-spec-flatness">0.084</strong></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Dynamic Range</td>
+                                                <td><strong id="dash-dr">48.2 dB</strong></td>
+                                                <td>Crest Factor</td>
+                                                <td><strong id="dash-crest">4.82</strong></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Zero Crossing Rate</td>
+                                                <td><strong id="dash-zcr">0.068</strong></td>
+                                                <td>Speech Retention</td>
+                                                <td><strong id="dash-spr">94.2%</strong></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- LIVE SYSTEM RESOURCE MONITOR -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div class="panel-title-wrap">
+                                    <i data-lucide="activity" class="panel-icon text-green"></i>
+                                    <div>
+                                        <h3 class="panel-title">Real-Time Performance Telemetry</h3>
+                                        <div class="panel-subtitle">Compute utilization & STFT overlap-add pipeline</div>
+                                    </div>
+                                </div>
+                                <span class="badge badge-green">LIVE UPDATING</span>
+                            </div>
+                            <div class="panel-body">
+                                <div class="resource-meters-grid">
+                                    <div class="resource-meter">
+                                        <div class="meter-head">
+                                            <span>CPU Load</span>
+                                            <span id="dash-cpu-val">18%</span>
+                                        </div>
+                                        <div class="meter-bar-track">
+                                            <div class="meter-bar-fill fill-green" id="dash-cpu-bar" style="width: 18%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="resource-meter">
+                                        <div class="meter-head">
+                                            <span>RAM Allocation</span>
+                                            <span id="dash-ram-val">42% (6.8 GB)</span>
+                                        </div>
+                                        <div class="meter-bar-track">
+                                            <div class="meter-bar-fill fill-cyan" id="dash-ram-bar" style="width: 42%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="resource-meter">
+                                        <div class="meter-head">
+                                            <span>Inference Latency</span>
+                                            <span id="dash-lat-val">8.4 ms</span>
+                                        </div>
+                                        <div class="meter-bar-track">
+                                            <div class="meter-bar-fill fill-amber" id="dash-lat-bar" style="width: 25%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="resource-meter">
+                                        <div class="meter-head">
+                                            <span>Real-Time Factor (RTF)</span>
+                                            <span id="dash-rtf-meter-val">0.042</span>
+                                        </div>
+                                        <div class="meter-bar-track">
+                                            <div class="meter-bar-fill fill-green" id="dash-rtf-bar" style="width: 8%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="hardware-chip-row">
+                                    <div class="hw-chip">
+                                        <span class="hw-label">Architecture</span>
+                                        <span class="hw-val">CRN V3 (3-Frame)</span>
+                                    </div>
+                                    <div class="hw-chip">
+                                        <span class="hw-label">Params</span>
+                                        <span class="hw-val">592,641</span>
+                                    </div>
+                                    <div class="hw-chip">
+                                        <span class="hw-label">Sampling</span>
+                                        <span class="hw-val">16,000 Hz</span>
+                                    </div>
+                                    <div class="hw-chip">
+                                        <span class="hw-label">Frame/Hop</span>
+                                        <span class="hw-val">512 / 256</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     PAGE 2: LIVE AI ENHANCEMENT (REAL-TIME MICROPHONE)
+                ========================================================= -->
+                <section class="page-section" id="live-page">
+                    <div class="page-header">
+                        <div>
+                            <h2 class="section-heading">Live AI Speech Enhancement</h2>
+                            <p class="section-subheading">Bi-directional real-time microphone stream denoising with low-latency overlap-add neural processing.</p>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-outline" id="btn-live-record-toggle">
+                                <i data-lucide="circle-dot"></i>
+                                <span id="lbl-live-record">Record Live Audio</span>
+                            </button>
+                            <button class="btn btn-primary btn-pulse-live" id="btn-live-toggle">
+                                <i data-lucide="mic"></i>
+                                <span id="lbl-live-stream">Start Live AI Stream</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- LIVE CONTROLS BAR -->
+                    <div class="controls-toolbar">
+                        <div class="toolbar-group">
+                            <label class="toolbar-label" for="live-mic-select"><i data-lucide="mic"></i> Input Device</label>
+                            <select class="custom-select" id="live-mic-select">
+                                <option value="default">Default System Microphone</option>
+                            </select>
+                        </div>
+
+                        <div class="toolbar-group">
+                            <label class="toolbar-label" for="live-output-select"><i data-lucide="volume-2"></i> Output Monitor</label>
+                            <select class="custom-select" id="live-output-select">
+                                <option value="default">Default Audio Output</option>
+                            </select>
+                        </div>
+
+                        <div class="toolbar-group">
+                            <label class="toolbar-label"><i data-lucide="volume-x"></i> Monitor Mute / Volume</label>
+                            <div class="volume-control-wrap">
+                                <button class="btn-icon" id="btn-live-mute" title="Mute Output Monitor">
+                                    <i data-lucide="volume-2" id="icon-live-mute"></i>
+                                </button>
+                                <input type="range" class="custom-slider" id="slider-live-vol" min="0" max="100" value="85">
+                                <span class="slider-val" id="val-live-vol">85%</span>
+                            </div>
+                        </div>
+
+                        <div class="toolbar-group">
+                            <button class="btn btn-secondary" id="btn-live-download" disabled>
+                                <i data-lucide="download"></i> Download Enhanced Mic Audio
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- REAL-TIME DUAL WAVEFORM VISUALIZERS -->
+                    <div class="grid-2col">
+                        <!-- RAW NOISY INPUT OSCILLOSCOPE -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div class="panel-title-wrap">
+                                    <span class="indicator-dot red-pulse"></span>
+                                    <h3 class="panel-title">Microphone Raw Input (Noisy)</h3>
+                                </div>
+                                <span class="badge badge-red" id="live-in-dbfs">-100.0 dBFS</span>
+                            </div>
+                            <div class="panel-body">
+                                <canvas class="realtime-canvas" id="canvas-live-noisy" width="600" height="180"></canvas>
+                                <div class="vu-meter-wrap">
+                                    <span class="vu-label">Level Meter</span>
+                                    <div class="vu-track">
+                                        <div class="vu-fill fill-red" id="vu-live-noisy" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ZENTRIX ENHANCED OUTPUT OSCILLOSCOPE -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div class="panel-title-wrap">
+                                    <span class="indicator-dot green-pulse"></span>
+                                    <h3 class="panel-title">ZENTRIX Denoised Output (Enhanced)</h3>
+                                </div>
+                                <span class="badge badge-green" id="live-out-dbfs">-100.0 dBFS</span>
+                            </div>
+                            <div class="panel-body">
+                                <canvas class="realtime-canvas" id="canvas-live-enhanced" width="600" height="180"></canvas>
+                                <div class="vu-meter-wrap">
+                                    <span class="vu-label">Level Meter</span>
+                                    <div class="vu-track">
+                                        <div class="vu-fill fill-green" id="vu-live-enhanced" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LIVE STREAM TELEMETRY METRICS ROW -->
+                    <div class="live-telemetry-row">
+                        <div class="live-stat-card">
+                            <span class="live-stat-label">Estimated Input SNR</span>
+                            <span class="live-stat-val text-red" id="live-stat-insnr">0.0 dB</span>
+                        </div>
+                        <div class="live-stat-card">
+                            <span class="live-stat-label">Denoised Output SNR</span>
+                            <span class="live-stat-val text-green" id="live-stat-outsnr">0.0 dB</span>
+                        </div>
+                        <div class="live-stat-card">
+                            <span class="live-stat-label">Active Suppression</span>
+                            <span class="live-stat-val text-purple" id="live-stat-supp">0.0 dB</span>
+                        </div>
+                        <div class="live-stat-card">
+                            <span class="live-stat-label">Chunk Latency</span>
+                            <span class="live-stat-val text-amber" id="live-stat-lat">0.0 ms</span>
+                        </div>
+                        <div class="live-stat-card">
+                            <span class="live-stat-label">Real-Time Factor (RTF)</span>
+                            <span class="live-stat-val text-cyan" id="live-stat-rtf">0.00</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     PAGE 3: AUDIO ANALYSIS & DEEP COMPARISON
+                ========================================================= -->
+                <section class="page-section" id="analysis-page">
+                    <div class="page-header">
+                        <div>
+                            <h2 class="section-heading">Audio Analysis & Deep Comparison</h2>
+                            <p class="section-subheading">Upload noisy audio with optional ground-truth reference for strict objective evaluation.</p>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-secondary" id="btn-export-current-eval">
+                                <i data-lucide="file-down"></i>
+                                <span>Generate Evaluation Report</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- DRAG & DROP DUAL UPLOAD ZONE -->
+                    <div class="upload-container">
+                        <div class="drop-zone" id="drop-zone-noisy">
+                            <input type="file" id="input-file-noisy" accept=".wav,.mp3,.flac,.ogg" class="hidden-input">
+                            <i data-lucide="upload-cloud" class="drop-icon text-cyan"></i>
+                            <h4 class="drop-title" id="drop-title-noisy">Drag & Drop Noisy Speech Audio</h4>
+                            <p class="drop-subtitle">Supported: WAV, MP3, FLAC, OGG (Resampled to 16 kHz)</p>
+                            <button class="btn btn-outline" type="button" onclick="document.getElementById('input-file-noisy').click()">
+                                Select Noisy File
+                            </button>
+                            <div class="file-name-tag" id="tag-noisy-file">No file chosen</div>
+                        </div>
+
+                        <div class="drop-zone clean-zone" id="drop-zone-clean">
+                            <input type="file" id="input-file-clean" accept=".wav,.mp3,.flac,.ogg" class="hidden-input">
+                            <i data-lucide="file-audio" class="drop-icon text-green"></i>
+                            <h4 class="drop-title" id="drop-title-clean">Optional: Clean Reference Speech</h4>
+                            <p class="drop-subtitle">For strict objective STOI & Ground-Truth SNR evaluation</p>
+                            <button class="btn btn-outline" type="button" onclick="document.getElementById('input-file-clean').click()">
+                                Select Clean Reference
+                            </button>
+                            <div class="file-name-tag" id="tag-clean-file">Optional (Auto-detected if in dataset)</div>
+                        </div>
+                    </div>
+
+                    <div class="analysis-btn-bar">
+                        <button class="btn btn-primary btn-large" id="btn-start-analysis" disabled>
+                            <i data-lucide="play-circle"></i>
+                            <span>Execute ZENTRIX AI Speech Enhancement</span>
+                        </button>
+                        <div class="processing-spinner hidden" id="analysis-spinner">
+                            <div class="spinner-dot"></div>
+                            <span>Processing Neural Enhancement & Telemetry...</span>
+                        </div>
+                    </div>
+
+                    <!-- PROMINENT RESULT CARD AFTER ANALYSIS -->
+                    <div class="prominent-result-card hidden" id="analysis-result-summary">
+                        <div class="res-card-top">
+                            <div class="res-card-heading">
+                                <span class="badge badge-green">EVALUATION COMPLETE</span>
+                                <h3 class="res-card-title" id="eval-summary-title">ZENTRIX Speech Enhancement Result</h3>
+                            </div>
+                            <div class="res-card-score">
+                                <span class="score-num" id="eval-summary-score">88</span>
+                                <span class="score-denom">/ 100 Engineering Score</span>
+                            </div>
+                        </div>
+                        <div class="res-card-stats-grid">
+                            <div class="res-stat-box">
+                                <span class="stat-box-label">Noise Suppression</span>
+                                <span class="stat-box-val text-green" id="eval-stat-snr">↑ +11.6 dB</span>
+                                <span class="stat-box-desc" id="eval-stat-snr-desc">SNR Improvement</span>
+                            </div>
+                            <div class="res-stat-box">
+                                <span class="stat-box-label">Speech Intelligibility</span>
+                                <span class="stat-box-val text-cyan" id="eval-stat-stoi">↑ +0.29</span>
+                                <span class="stat-box-desc" id="eval-stat-stoi-desc">STOI (0.91 Excellent)</span>
+                            </div>
+                            <div class="res-stat-box">
+                                <span class="stat-box-label">Noise Floor Power</span>
+                                <span class="stat-box-val text-purple" id="eval-stat-nr">78.4%</span>
+                                <span class="stat-box-desc">Noise Reduction Ratio</span>
+                            </div>
+                            <div class="res-stat-box">
+                                <span class="stat-box-label">Processing Latency</span>
+                                <span class="stat-box-val text-amber" id="eval-stat-latency">8.4 ms</span>
+                                <span class="stat-box-desc" id="eval-stat-rt">✓ REAL-TIME CAPABLE</span>
+                            </div>
+                        </div>
+                        <div class="res-card-actions">
+                            <button class="btn btn-outline" id="btn-eval-dl-noisy">
+                                <i data-lucide="download"></i> Download Original Noisy
+                            </button>
+                            <button class="btn btn-primary" id="btn-eval-dl-enhanced">
+                                <i data-lucide="download"></i> Download Enhanced Speech
+                            </button>
+                            <button class="btn btn-secondary" id="btn-eval-gen-pdf">
+                                <i data-lucide="printer"></i> Print / PDF Report
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3-WAY SYNCHRONIZED COMPARISON PANELS -->
+                    <div class="comparison-grid">
+                        <!-- NOISY AUDIO COMPARISON -->
+                        <div class="panel comparison-panel">
+                            <div class="panel-header">
+                                <div class="panel-title-wrap">
+                                    <span class="badge badge-red">ORIGINAL / NOISY</span>
+                                    <h4 class="panel-title">Noisy Input Speech</h4>
+                                </div>
+                                <span class="meta-label" id="noisy-snr-label">SNR: 5.2 dB</span>
+                            </div>
+                            <div class="panel-body">
+                                <div class="player-controls">
+                                    <button class="btn-play-pause" id="btn-play-noisy" title="Play Noisy Audio">
+                                        <i data-lucide="play" id="icon-play-noisy"></i>
+                                    </button>
+                                    <div class="time-display" id="time-noisy">0:00 / 0:00</div>
+                                    <div class="seek-track" id="seek-track-noisy">
+                                        <div class="seek-fill" id="seek-fill-noisy" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+
+                                <div class="canvas-block">
+                                    <div class="canvas-label">Waveform Envelope (Synchronized Playhead)</div>
+                                    <canvas class="waveform-canvas" id="canvas-wave-noisy" width="600" height="110"></canvas>
+                                </div>
+
+                                <div class="canvas-block">
+                                    <div class="canvas-label">STFT Frequency Spectrogram (512 FFT)</div>
+                                    <canvas class="spectrogram-canvas" id="canvas-spec-noisy" width="600" height="110"></canvas>
+                                </div>
+
+                                <div class="meta-stats-pill-grid">
+                                    <span>RMS: <strong id="noisy-rms-val">0.0842</strong></span>
+                                    <span>Peak: <strong id="noisy-peak-val">0.684</strong></span>
+                                    <span>Dyn Range: <strong id="noisy-dr-val">38.4 dB</strong></span>
+                                    <span>Noise Type: <strong id="noisy-type-val">Vehicle Engine</strong></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ZENTRIX ENHANCED AUDIO COMPARISON -->
+                        <div class="panel comparison-panel highlight-panel">
+                            <div class="panel-header">
+                                <div class="panel-title-wrap">
+                                    <span class="badge badge-green">ZENTRIX ENHANCED</span>
+                                    <h4 class="panel-title">Denoised Clean Speech</h4>
+                                </div>
+                                <span class="meta-label text-green" id="enh-snr-label">SNR: 16.8 dB (+11.6 dB)</span>
+                            </div>
+                            <div class="panel-body">
+                                <div class="player-controls">
+                                    <button class="btn-play-pause btn-accent" id="btn-play-enhanced" title="Play Enhanced Audio">
+                                        <i data-lucide="play" id="icon-play-enhanced"></i>
+                                    </button>
+                                    <div class="time-display" id="time-enhanced">0:00 / 0:00</div>
+                                    <div class="seek-track" id="seek-track-enhanced">
+                                        <div class="seek-fill fill-green" id="seek-fill-enhanced" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+
+                                <div class="canvas-block">
+                                    <div class="canvas-label">Waveform Envelope (Denoised)</div>
+                                    <canvas class="waveform-canvas" id="canvas-wave-enhanced" width="600" height="110"></canvas>
+                                </div>
+
+                                <div class="canvas-block">
+                                    <div class="canvas-label">STFT Frequency Spectrogram (Noise Floor Suppressed)</div>
+                                    <canvas class="spectrogram-canvas" id="canvas-spec-enhanced" width="600" height="110"></canvas>
+                                </div>
+
+                                <div class="meta-stats-pill-grid">
+                                    <span>RMS: <strong id="enh-rms-val">0.0512</strong></span>
+                                    <span>Peak: <strong id="enh-peak-val">0.592</strong></span>
+                                    <span>Dyn Range: <strong id="enh-dr-val">48.2 dB</strong></span>
+                                    <span>Latency: <strong id="enh-lat-val">8.4 ms</strong></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- OPTIONAL CLEAN REFERENCE COMPARISON -->
+                        <div class="panel comparison-panel" id="panel-clean-ref">
+                            <div class="panel-header">
+                                <div class="panel-title-wrap">
+                                    <span class="badge badge-cyan">CLEAN REFERENCE</span>
+                                    <h4 class="panel-title">Ground-Truth Reference</h4>
+                                </div>
+                                <span class="meta-label text-cyan" id="clean-ref-label">Target Signal</span>
+                            </div>
+                            <div class="panel-body">
+                                <div class="player-controls">
+                                    <button class="btn-play-pause" id="btn-play-clean" title="Play Clean Reference">
+                                        <i data-lucide="play" id="icon-play-clean"></i>
+                                    </button>
+                                    <div class="time-display" id="time-clean">0:00 / 0:00</div>
+                                    <div class="seek-track" id="seek-track-clean">
+                                        <div class="seek-fill fill-cyan" id="seek-fill-clean" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+
+                                <div class="canvas-block">
+                                    <div class="canvas-label">Clean Ground-Truth Waveform</div>
+                                    <canvas class="waveform-canvas" id="canvas-wave-clean" width="600" height="110"></canvas>
+                                </div>
+
+                                <div class="canvas-block">
+                                    <div class="canvas-label">Clean Ground-Truth Spectrogram</div>
+                                    <canvas class="spectrogram-canvas" id="canvas-spec-clean" width="600" height="110"></canvas>
+                                </div>
+
+                                <div class="meta-stats-pill-grid">
+                                    <span>Objective Evaluation: <strong>Active Ground Truth</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     PAGE 4: SAMPLE AUDIO LIBRARY
+                ========================================================= -->
+                <section class="page-section" id="samples-page">
+                    <div class="page-header">
+                        <div>
+                            <h2 class="section-heading">Curated Defence Noise Sample Library</h2>
+                            <p class="section-subheading">One-click evaluation presets designed for technical demonstration to SIH Round 2 judges.</p>
+                        </div>
+                    </div>
+
+                    <div class="sample-grid" id="sample-library-grid">
+                        <!-- Populated dynamically via script.js -->
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     PAGE 5: METRIC BENCHMARKS
+                ========================================================= -->
+                <section class="page-section" id="metrics-page">
+                    <div class="page-header">
+                        <div>
+                            <h2 class="section-heading">Objective Metric Benchmarks</h2>
+                            <p class="section-subheading">Side-by-side scientific comparison of audio quality, speech intelligibility, and acoustic features.</p>
+                        </div>
+                    </div>
+
+                    <!-- TABULAR COMPARISON -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3 class="panel-title">Detailed Metric Comparison Table</h3>
+                            <span class="badge badge-green">Scientific Evaluation</span>
+                        </div>
+                        <div class="panel-body">
+                            <table class="benchmark-table">
+                                <thead>
+                                    <tr>
+                                        <th>Metric Name</th>
+                                        <th>Input (Noisy)</th>
+                                        <th>ZENTRIX Enhanced</th>
+                                        <th>Improvement / Delta</th>
+                                        <th>Evaluation Mode</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="benchmark-table-body">
+                                    <tr>
+                                        <td><strong>Signal-to-Noise Ratio (SNR)</strong></td>
+                                        <td id="bm-snr-in">5.2 dB</td>
+                                        <td id="bm-snr-out"><strong>16.8 dB</strong></td>
+                                        <td class="text-green" id="bm-snr-gain"><strong>+11.6 dB</strong></td>
+                                        <td><span class="badge badge-cyan" id="bm-snr-mode">Ground-Truth Grounded</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>STOI Speech Intelligibility (0 - 1)</strong></td>
+                                        <td id="bm-stoi-in">0.62</td>
+                                        <td id="bm-stoi-out"><strong>0.91</strong></td>
+                                        <td class="text-green" id="bm-stoi-gain"><strong>+0.29 (Excellent)</strong></td>
+                                        <td>PySTOI Ground-Truth Algorithm</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>PESQ Perceptual Quality</strong></td>
+                                        <td id="bm-pesq-in">1.72</td>
+                                        <td id="bm-pesq-out"><strong>2.87</strong></td>
+                                        <td class="text-green" id="bm-pesq-gain"><strong>+1.15</strong></td>
+                                        <td id="bm-pesq-mode">ITU-T P.862 Standard</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Noise Reduction Ratio</strong></td>
+                                        <td>0.0%</td>
+                                        <td><strong>78.4%</strong></td>
+                                        <td class="text-green"><strong>+78.4%</strong></td>
+                                        <td>Noise Floor Power Suppression</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Speech Preservation Ratio</strong></td>
+                                        <td>100.0%</td>
+                                        <td><strong>94.2%</strong></td>
+                                        <td>—</td>
+                                        <td>Harmonic Retention</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>RMS Energy Level</strong></td>
+                                        <td id="bm-rms-in">0.084 (-21.5 dBFS)</td>
+                                        <td id="bm-rms-out">0.051 (-25.8 dBFS)</td>
+                                        <td>-4.3 dBFS</td>
+                                        <td>Root Mean Square Energy</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Dynamic Range</strong></td>
+                                        <td id="bm-dr-in">38.4 dB</td>
+                                        <td id="bm-dr-out"><strong>48.2 dB</strong></td>
+                                        <td class="text-green">+9.8 dB</td>
+                                        <td>Peak-to-Floor Separation</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Processing Latency</strong></td>
+                                        <td>—</td>
+                                        <td id="bm-lat"><strong>8.4 ms</strong></td>
+                                        <td>—</td>
+                                        <td><span class="badge badge-green">RTF: 0.042 (Real-Time)</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- COMPARISON CHARTS -->
+                    <div class="grid-2col" style="margin-top: 24px;">
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3 class="panel-title">Quality & Intelligibility Metrics (Before vs After)</h3>
+                            </div>
+                            <div class="panel-body">
+                                <canvas id="chart-metrics-bar" height="240"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3 class="panel-title">Acoustic Energy & Noise Floor Dynamics</h3>
+                            </div>
+                            <div class="panel-body">
+                                <canvas id="chart-energy-bar" height="240"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     PAGE 6: AI MODEL ARCHITECTURE
+                ========================================================= -->
+                <section class="page-section" id="model-page">
+                    <div class="page-header">
+                        <div>
+                            <h2 class="section-heading">ZENTRIX Neural Network Architecture</h2>
+                            <p class="section-subheading">Detailed deep learning model specifications, parameter breakdown, and receptive field introspection.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-2col">
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3 class="panel-title">Model Specification Overview</h3>
+                                <span class="badge badge-cyan" id="model-spec-badge">Active Model</span>
+                            </div>
+                            <div class="panel-body">
+                                <div class="spec-list">
+                                    <div class="spec-row">
+                                        <span class="spec-k">Model Architecture:</span>
+                                        <span class="spec-v" id="m-spec-arch">ZENTRIX Temporal Denoiser V3</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-k">Total Parameter Count:</span>
+                                        <span class="spec-v" id="m-spec-params">592,641 Parameters</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-k">Model File Size:</span>
+                                        <span class="spec-v" id="m-spec-size">2.37 MB (denoiser_v3.pth)</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-k">Input Spectral Features:</span>
+                                        <span class="spec-v">771 (3 × 257 STFT Bins)</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-k">Sampling Rate:</span>
+                                        <span class="spec-v">16,000 Hz Mono</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-k">STFT Window / Hop:</span>
+                                        <span class="spec-v">512 Window (32 ms) / 256 Hop (16 ms)</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-k">Temporal Context Receptive Field:</span>
+                                        <span class="spec-v">48 ms (Previous + Current + Next Frame)</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-k">Output Representation:</span>
+                                        <span class="spec-v">Ideal Ratio Mask (IRM) [0.0 - 1.0]</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-k">Execution Backend:</span>
+                                        <span class="spec-v" id="m-spec-device">CPU (AVX2 Multi-Threaded)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3 class="panel-title">Layer-by-Layer Topology</h3>
+                            </div>
+                            <div class="panel-body">
+                                <div class="layer-diagram">
+                                    <div class="layer-node input-node">
+                                        <div class="node-title">Input Spectral Windows [B, 771]</div>
+                                        <div class="node-desc">3 Temporal STFT Magnitude Frames (t-1, t, t+1)</div>
+                                    </div>
+                                    <div class="layer-arrow">↓</div>
+                                    <div class="layer-node">
+                                        <div class="node-title">Linear Dense Layer 1 [771 → 512] + ReLU</div>
+                                        <div class="node-desc">Temporal Cross-Frequency Feature Extraction (394,752 weights)</div>
+                                    </div>
+                                    <div class="layer-arrow">↓</div>
+                                    <div class="layer-node">
+                                        <div class="node-title">Linear Dense Layer 2 [512 → 256] + ReLU</div>
+                                        <div class="node-desc">Latent Speech Manifold Encoding (131,072 weights)</div>
+                                    </div>
+                                    <div class="layer-arrow">↓</div>
+                                    <div class="layer-node">
+                                        <div class="node-title">Linear Output Layer [256 → 257] + Sigmoid</div>
+                                        <div class="node-desc">Frequency Spectral Mask Prediction (65,792 weights)</div>
+                                    </div>
+                                    <div class="layer-arrow">↓</div>
+                                    <div class="layer-node output-node">
+                                        <div class="node-title">Estimated Ratio Mask [B, 257]</div>
+                                        <div class="node-desc">Multiplied with current STFT magnitude → ISTFT Overlap-Add</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     PAGE 7: SYSTEM MONITOR
+                ========================================================= -->
+                <section class="page-section" id="system-page">
+                    <div class="page-header">
+                        <div>
+                            <h2 class="section-heading">System Hardware & Resource Monitor</h2>
+                            <p class="section-subheading">Live CPU, memory, latency, and throughput diagnostics for deployment stability.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-2col">
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3 class="panel-title">Live CPU & Memory Utilization</h3>
+                            </div>
+                            <div class="panel-body">
+                                <canvas id="chart-cpu-history" height="220"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3 class="panel-title">Inference & Pipeline Latency (ms)</h3>
+                            </div>
+                            <div class="panel-body">
+                                <canvas id="chart-lat-history" height="220"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     PAGE 8: EVALUATION REPORTS & EXPORT
+                ========================================================= -->
+                <section class="page-section" id="reports-page">
+                    <div class="page-header">
+                        <div>
+                            <h2 class="section-heading">Evaluation Reports & Audit Documentation</h2>
+                            <p class="section-subheading">Export certified technical reports in PDF, JSON, and CSV for SIH Round 2 documentation.</p>
+                        </div>
+                    </div>
+
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <div class="report-icon text-red">
+                                <i data-lucide="file-text"></i>
+                            </div>
+                            <h3 class="report-title">Print-Ready PDF Audit Report</h3>
+                            <p class="report-desc">Comprehensive formatted PDF document containing SNR, STOI, PESQ, acoustic telemetry, and model parameters.</p>
+                            <button class="btn btn-primary" id="btn-export-pdf">
+                                <i data-lucide="printer"></i> Export / Print PDF
+                            </button>
+                        </div>
+
+                        <div class="report-card">
+                            <div class="report-icon text-cyan">
+                                <i data-lucide="code"></i>
+                            </div>
+                            <h3 class="report-title">Structured JSON Telemetry</h3>
+                            <p class="report-desc">Machine-readable JSON data containing complete metric breakdowns, frequency characteristics, and timing benchmarks.</p>
+                            <button class="btn btn-outline" id="btn-export-json">
+                                <i data-lucide="download"></i> Download JSON
+                            </button>
+                        </div>
+
+                        <div class="report-card">
+                            <div class="report-icon text-green">
+                                <i data-lucide="sheet"></i>
+                            </div>
+                            <h3 class="report-title">Tabular CSV Metric Benchmark</h3>
+                            <p class="report-desc">Spreadsheet-compatible CSV file containing before/after comparison table and SNR/STOI improvements.</p>
+                            <button class="btn btn-outline" id="btn-export-csv">
+                                <i data-lucide="download"></i> Download CSV
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- MAIN JAVASCRIPT LOGIC -->
+    <script src="script.js"></script>
+</body>
+</html>
